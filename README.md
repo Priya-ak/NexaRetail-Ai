@@ -27,6 +27,9 @@ flowchart LR
 ```
 Multi-tenancy: every row carries `business_id`; the tenant comes from the authenticated user's membership, never from request bodies. Branch scope comes from the membership's `branch_id`.
 
+## Google sign-in / sign-up (optional)
+Create a *Web application* OAuth client id in Google Cloud Console, add `http://localhost:3000` as an authorised JavaScript origin, and set `GOOGLE_CLIENT_ID` in `backend/.env`. The Google buttons then appear on the login and register pages; without it they stay hidden and email/password login works as before. New Google users enter a business name (a business is created with them as owner); employees created by an owner can sign in with Google using the same verified email. Covered by automated tests (stubbed Google check plus a real RS256 signature/audience test with a local key); **a live sign-in with a real Google account has not been tried**.
+
 ## Quick start (Windows 11)
 Prerequisites: Python 3.11+, Node.js 20+ (no Docker, Redis or PostgreSQL needed).
 ```bash
@@ -80,7 +83,7 @@ Backend tests cover auth, tenant and branch isolation, products, ledger immutabi
 
 ## Known limitations
 - **Not deployed.** Hosting needs your own provider accounts; the guide lists limits found on 2026-11-09 - re-check them. Not load-tested beyond a single-user benchmark.
-- Auth is a local JWT implementation; **Supabase Auth is not integrated** (Supabase is usable only as a PostgreSQL host). Tokens live in `localStorage`.
+- Auth is a local JWT implementation (plus optional Google ID-token sign-in); **Supabase Auth is not integrated** (Supabase is usable only as a PostgreSQL host). Tokens live in `localStorage`.
 - PostgreSQL 16 was verified locally (migrations, seed, full suite) but not against Supabase itself. SQLite stores money as floats (rounded to 2 dp).
 - One membership per user; no product-image compression, batch/expiry, FIFO costing, e-invoicing/GST filing, email/SMS or automatic purchase ordering (by design).
 - Stock valuation uses the current cost price. Large Excel exports (20k rows) take several seconds.

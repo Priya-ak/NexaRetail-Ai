@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { api, errMsg, setToken } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Button, Field, Input } from "@/components/ui";
+import { GoogleButton } from "@/components/GoogleButton";
 
 const schema = z.object({
   business_name: z.string().min(2, "At least 2 characters"), owner_name: z.string().min(2, "At least 2 characters"),
@@ -15,7 +16,7 @@ const schema = z.object({
 
 export default function Register() {
   const router = useRouter();
-  const { reload } = useAuth();
+  const { reload, googleLogin } = useAuth();
   const [err, setErr] = useState("");
   const f = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
   const go = f.handleSubmit(async (v) => {
@@ -35,6 +36,12 @@ export default function Register() {
       <Field label="Password" error={e.password?.message}><Input type="password" autoComplete="new-password" {...f.register("password")} /></Field>
       <div className="grid gap-4 sm:grid-cols-2"><Field label="Phone (optional)"><Input {...f.register("phone")} /></Field><Field label="GSTIN (optional)"><Input {...f.register("gstin")} /></Field></div>
       {err && <p role="alert" className="text-sm text-red-600">{err}</p>}
-      <Button type="submit" className="w-full" disabled={f.formState.isSubmitting}>Create business</Button></form>
+      <Button type="submit" className="w-full" disabled={f.formState.isSubmitting}>Create business</Button>
+      <GoogleButton text="signup_with" disabled={(f.watch("business_name") || "").trim().length < 2}
+        onCredential={async (c) => {
+          setErr("");
+          try { await googleLogin(c, f.getValues("business_name").trim()); router.push("/dashboard"); } catch (x) { setErr(errMsg(x)); }
+        }} />
+      <p className="text-xs text-slate-500">To sign up with Google, enter the business name above first. If the Google email already has an account you will simply be signed in.</p></form>
   );
 }

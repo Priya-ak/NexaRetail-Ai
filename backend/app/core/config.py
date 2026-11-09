@@ -28,6 +28,7 @@ class Settings:
         self.storage_path = os.getenv("LOCAL_STORAGE_PATH") or str(BASE_DIR / "uploads")
         if not self.demo_mode and self.jwt_secret.startswith("dev-only"):
             raise RuntimeError("Set JWT_SECRET to a random value when DEMO_MODE=false")
+        self.google_client_id = os.getenv("GOOGLE_CLIENT_ID", "")  # public OAuth client id; no secret is needed for ID-token sign-in
         self.default_currency = os.getenv("DEFAULT_CURRENCY", "INR")
         self.default_timezone = os.getenv("DEFAULT_TIMEZONE", "Asia/Kolkata")
         self.ai_provider = os.getenv("AI_PROVIDER", "rules")

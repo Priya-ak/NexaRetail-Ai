@@ -4,7 +4,7 @@ Interactive docs: `http://localhost:8000/docs` (OpenAPI). All endpoints except `
 
 | Area | Endpoints |
 |---|---|
-| Auth | `POST /auth/register, /login, /logout, /forgot-password, /reset-password`, `GET /auth/me` |
+| Auth | `POST /auth/register, /login, /logout, /forgot-password, /reset-password, /google`, `GET /auth/me, /auth/config` |
 | Business | `GET/PUT /business`, `GET/PUT /business/settings` |
 | Branches | `GET/POST /branches`, `GET/PUT/DELETE /branches/{id}` (delete = deactivate) |
 | Employees | `GET/POST /employees`, `GET/PUT/DELETE /employees/{id}` |
@@ -20,3 +20,6 @@ Interactive docs: `http://localhost:8000/docs` (OpenAPI). All endpoints except `
 | System | `GET /notifications`, `POST /notifications/{id}/read`, `/notifications/read-all`, `GET /audit-logs`, `GET /admin/overview`, `/admin/businesses` (super admin) |
 
 `POST /sales` body: `{branch_id?, customer_id?, items:[{product_id, quantity, discount_pct}], payments:[{method, amount, reference?}], idempotency_key?}`. Prices and tax are never accepted from the client. Returns 201 (or 200 with `duplicate:true` for a repeated key).
+
+## Google sign-in / sign-up
+`POST /auth/google {credential, business_name?}` takes the Google Identity Services ID token. The backend verifies the RS256 signature against Google's published keys, the audience (`GOOGLE_CLIENT_ID`), issuer and expiry, and requires `email_verified`. It matches an existing user by Google subject, then by verified email (this is how employees created by an owner can use Google). A brand-new user must send `business_name`; otherwise the API answers `404 signup_required` and the UI asks for it. Returns `{access_token, created}`. `503` if `GOOGLE_CLIENT_ID` is unset; `409` if the email is already linked to another Google account. `GET /auth/config` returns the public client id so the login page can show the button.

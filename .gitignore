@@ -1,0 +1,16 @@
+.env
+*.db
+*.db-shm
+*.db-wal
+uploads/
+__pycache__/
+.venv/
+.pytest_cache/
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+e2e.db*
+e2e_uploads/
+test-results/
+playwright-report/

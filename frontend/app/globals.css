@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100; font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; }
+
+/* Print: thermal receipt (80mm) or A4 invoice, chosen by a class on the print root */
+@media print {
+  body * { visibility: hidden; }
+  .print-root, .print-root * { visibility: visible; }
+  .print-root { position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #000 !important; }
+  .no-print { display: none !important; }
+  .receipt-thermal { width: 80mm; font-size: 11px; }
+  @page { margin: 6mm; }
+}

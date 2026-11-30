@@ -70,7 +70,7 @@ Password for all: `Demo@12345`
 
 ## Tests
 ```bash
-cd backend && .venv\Scripts\python -m pytest -q      # 46 tests
+cd backend && .venv\Scripts\python -m pytest -q      # 51 tests
 cd frontend && npm run typecheck && npm run build
 cd frontend && npx playwright install chromium && npm run e2e   # 12 browser tests; starts its own seeded backend on :8100 and Next on :3100
 cd backend && pip install pgserver psycopg2-binary psutil && python scripts/pg_check.py   # migrations + seed + tests on PostgreSQL 16

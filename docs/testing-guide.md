@@ -13,4 +13,4 @@ Tests use a temporary SQLite file created in `tests/conftest.py`; each test regi
 | `test_purchasing_transfers.py` | PO workflow and approval rights, partial/over receipts, supplier payments, transfer workflow, in-transit stock |
 | `test_analytics_reports.py` | KPI maths vs sales, profit with returns, reorder suggestions, insufficient-data behaviour, forecast baseline, 19 reports + xlsx, report permissions, notifications, audit |
 
-Frontend: `npm run typecheck` and `npm run build`. Browser tests: `frontend/e2e/app.spec.ts` (13 Playwright tests, `npm run e2e`). PostgreSQL: `backend/scripts/pg_check.py`. Performance: `backend/scripts/benchmark.py`. Not covered: concurrent-user load tests.
+Frontend: `npm run typecheck` and `npm run build`. Browser tests: `frontend/e2e/app.spec.ts` (12 Playwright tests, `npm run e2e`). PostgreSQL: `backend/scripts/pg_check.py`. Performance: `backend/scripts/benchmark.py`. Not covered: concurrent-user load tests.

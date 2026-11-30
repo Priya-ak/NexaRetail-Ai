@@ -34,7 +34,7 @@ CUSTOMERS = ["Aarav Menon", "Divya Lakshmi", "Karthik Raja", "Meena Sundaram", "
 
 
 def _user(db, email, name, super_admin=False):
-    u = m.User(email=email, name=name, password_hash=hash_password(DEMO_PASSWORD), is_super_admin=super_admin, email_verified=True)
+    u = m.User(email=email, name=name, password_hash=hash_password(DEMO_PASSWORD), is_super_admin=super_admin)
     db.add(u)
     db.flush()
     return u

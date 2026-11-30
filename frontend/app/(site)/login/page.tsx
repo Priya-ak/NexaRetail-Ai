@@ -30,11 +30,7 @@ export default function Login() {
   const f = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
   const go = f.handleSubmit(async (v) => {
     setErr("");
-    try { await login(v.email, v.password); router.push("/dashboard"); }
-    catch (e) {
-      if (e instanceof ApiError && e.status === 403 && e.message === "email_not_verified") router.push(`/verify-email?email=${encodeURIComponent(v.email)}`);
-      else setErr(errMsg(e));
-    }
+    try { await login(v.email, v.password); router.push("/dashboard"); } catch (e) { setErr(errMsg(e)); }
   });
   return (
     <div className="mx-auto grid max-w-4xl gap-8 px-4 py-14 md:grid-cols-2">

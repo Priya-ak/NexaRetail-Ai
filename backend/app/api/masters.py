@@ -160,8 +160,7 @@ def create_employee(p: s.EmployeeIn, ctx: Ctx = Depends(require("employees:write
         raise HTTPException(422, "A temporary password is required")
     if ctx.db.query(m.User).filter_by(email=p.email.lower()).first():
         raise HTTPException(409, "Email already registered")
-    # Owner-created accounts are trusted by the owner, so they skip email verification.
-    u = m.User(email=p.email.lower(), name=p.name, phone=p.phone, password_hash=hash_password(p.password), email_verified=True)
+    u = m.User(email=p.email.lower(), name=p.name, phone=p.phone, password_hash=hash_password(p.password))
     ctx.db.add(u)
     ctx.db.flush()
     ms = m.Membership(business_id=ctx.business_id, user_id=u.id, role=p.role, branch_id=p.branch_id,

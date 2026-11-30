@@ -84,7 +84,7 @@ def test_branch_isolation(world):
 def test_super_admin_has_no_tenant_access(client, world):
     from app.core.security import hash_password
     with SessionLocal() as db:
-        db.add(m.User(email=f"sa{world['i']}@mail.dev", name="SA", password_hash=hash_password("Password1!"), is_super_admin=True, email_verified=True))
+        db.add(m.User(email=f"sa{world['i']}@mail.dev", name="SA", password_hash=hash_password("Password1!"), is_super_admin=True))
         db.commit()
     tok = client.post("/auth/login", json={"email": f"sa{world['i']}@mail.dev", "password": "Password1!"}).json()["access_token"]
     sa = Api(client, tok)

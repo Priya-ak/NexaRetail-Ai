@@ -28,26 +28,8 @@ test("public site renders and registration creates a workspace", async ({ page }
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill("Password123!");
   await page.getByRole("button", { name: "Create business" }).click();
-  // email verification gate: no session yet, the demo-mode code is shown because no SMTP server is configured
-  await expect(page).toHaveURL(/verify-email/);
-  const code = await page.getByTestId("demo-code").innerText();
-  await page.getByLabel("Verification code").fill("000000" === code ? "111111" : "000000");
-  await page.getByRole("button", { name: "Verify", exact: true }).click();
-  await expect(page.locator("p[role=alert]")).toContainText("Invalid or expired code");
-  await page.getByLabel("Verification code").fill(code);
-  await page.getByRole("button", { name: "Verify", exact: true }).click();
   await expect(page).toHaveURL(/dashboard/);
   await expect(page.getByText("E2E Traders").first()).toBeVisible();
-});
-
-test("unverified account is sent to the verification page when logging in", async ({ page }) => {
-  const email = `unv${Date.now()}@mailtest.dev`;
-  await page.request.post(`${API}/auth/register`, { data: { business_name: "Unverified Co", owner_name: "Una Owner", email, password: "Password123!" } });
-  await page.goto("/login");
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill("Password123!");
-  await page.getByRole("button", { name: "Log in" }).click();
-  await expect(page).toHaveURL(/verify-email/);
 });
 
 test("login form validates and signs in", async ({ page }) => {

@@ -11,7 +11,8 @@ _is_sqlite = settings.database_url.startswith("sqlite")
 engine = create_engine(
     settings.database_url,
     connect_args={"check_same_thread": False} if _is_sqlite else {},
-    pool_pre_ping=not _is_sqlite,
+    pool_pre_ping=not _is_sqlite,       # drop dead connections (e.g. after a serverless database suspended)
+    **({} if _is_sqlite else {"pool_recycle": 240, "pool_size": 5, "max_overflow": 5}),
 )
 
 if _is_sqlite:

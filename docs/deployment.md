@@ -4,7 +4,9 @@ Not yet performed on the real services (it needs your accounts). The backend sta
 
 **Vercel Hobby is for non-commercial personal use only.** If you will charge customers, use a paid Vercel plan or another host.
 
-## 1. Database - Supabase
+## 1. Database - Neon (recommended) or Supabase
+**Neon:** create a project at neon.com (pick the region nearest your Render region), then **Connect** and copy the connection string (use the *pooled* one if offered; it must include `sslmode=require`). Paste it as `DATABASE_URL` on Render. Neon suspends idle compute after 5 minutes and wakes on the next query, so the first request after idle is a little slower; the app recycles connections to cope with this. The rest of this section is the Supabase alternative.
+
 1. Create a project (free plan). Save the database password.
 2. Project **Connect** > copy the **pooled / transaction** connection string (port 6543, host `...pooler.supabase.com`). Replace `[YOUR-PASSWORD]`. URL-encode special characters in the password.
 3. Keep it secret: it only goes into Render's environment settings, never into git or the frontend.

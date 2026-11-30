@@ -17,7 +17,7 @@ services:
       - key: JWT_SECRET
         generateValue: true          # Render creates a random secret
       - key: DATABASE_URL
-        sync: false                  # paste your Supabase pooled connection string in the dashboard
+        sync: false                  # paste your Neon (or Supabase) pooled PostgreSQL connection string in the dashboard
       - key: FRONTEND_URL
         sync: false                  # your Vercel URL, e.g. https://nexaretail.vercel.app (no trailing slash)
       - key: GOOGLE_CLIENT_ID

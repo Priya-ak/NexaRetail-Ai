@@ -27,6 +27,11 @@ flowchart LR
 ```
 Multi-tenancy: every row carries `business_id`; the tenant comes from the authenticated user's membership, never from request bodies. Branch scope comes from the membership's `branch_id`.
 
+## Email verification
+New email/password accounts must verify their address: registration emails a 6-digit code (valid 15 minutes, 5 wrong attempts, new code invalidates the old one) and login is refused with `email_not_verified` until it is entered; the UI then sends the user to `/verify-email`. Google sign-ups are already verified by Google, accounts created by an owner for staff are trusted by the owner, a completed password reset also proves mailbox control, and existing users were grandfathered as verified. If a Google sign-in claims an address that was registered but never verified, the old password is invalidated (stops pre-registration hijacking).
+
+Mail needs an SMTP server you provide (`SMTP_*` in `.env.example`, e.g. a Gmail app password). With `DEMO_MODE=true` and no SMTP the code is shown on the verify page so the flow works offline; with `DEMO_MODE=false` and no SMTP nobody can receive codes. Set `REQUIRE_EMAIL_VERIFICATION=false` to turn the gate off. Real email delivery was **not** tested (tests use a stub); the SMTP code path is standard `smtplib`.
+
 ## Google sign-in / sign-up (optional)
 Create a *Web application* OAuth client id in Google Cloud Console, add `http://localhost:3000` as an authorised JavaScript origin, and set `GOOGLE_CLIENT_ID` in `backend/.env`. The Google buttons then appear on the login and register pages; without it they stay hidden and email/password login works as before. New Google users enter a business name (a business is created with them as owner); employees created by an owner can sign in with Google using the same verified email. Covered by automated tests (stubbed Google check plus a real RS256 signature/audience test with a local key); **a live sign-in with a real Google account has not been tried**.
 
@@ -70,13 +75,13 @@ Password for all: `Demo@12345`
 
 ## Tests
 ```bash
-cd backend && .venv\Scripts\python -m pytest -q      # 46 tests
+cd backend && .venv\Scripts\python -m pytest -q      # 61 tests
 cd frontend && npm run typecheck && npm run build
 cd frontend && npx playwright install chromium && npm run e2e   # 12 browser tests; starts its own seeded backend on :8100 and Next on :3100
 cd backend && pip install pgserver psycopg2-binary psutil && python scripts/pg_check.py   # migrations + seed + tests on PostgreSQL 16
 cd backend && python scripts/benchmark.py 20000        # writes docs/performance.md
 ```
-Backend tests cover auth, tenant and branch isolation, products, ledger immutability and reconciliation, POS maths, idempotency, payments, returns, purchasing, transfers, analytics, AI rules, reports, notifications. Also run: 12 Playwright tests (login, registration, dashboard filters, role navigation, product CRUD, barcode POS checkout with print, purchase receiving, transfers, reports download, insights), the backend suite on PostgreSQL 16, and a latency benchmark ([performance.md](docs/performance.md)).
+Backend tests cover auth, tenant and branch isolation, products, ledger immutability and reconciliation, POS maths, idempotency, payments, returns, purchasing, transfers, analytics, AI rules, reports, notifications. Also run: 13 Playwright tests (login, registration, dashboard filters, role navigation, product CRUD, barcode POS checkout with print, purchase receiving, transfers, reports download, insights), the backend suite on PostgreSQL 16, and a latency benchmark ([performance.md](docs/performance.md)).
 
 ## Docs
 [architecture](docs/architecture.md) - [data flow](docs/data-flow.md) - [database ERD](docs/database-erd.md) - [API](docs/api-documentation.md) - [inventory ledger](docs/inventory-ledger.md) - [free resources & hosting](docs/free-resource-guide.md) - [hardware](docs/hardware-limitations.md) - [testing](docs/testing-guide.md) - [performance](docs/performance.md) - [technical review](docs/technical-review.md).

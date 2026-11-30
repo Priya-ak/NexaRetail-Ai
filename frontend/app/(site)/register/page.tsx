@@ -23,8 +23,13 @@ export default function Register() {
     setErr("");
     try {
       const body = Object.fromEntries(Object.entries(v).filter(([, x]) => x !== "" && x !== undefined));
-      const r = await api<{ access_token: string }>("/auth/register", { body });
-      setToken(r.access_token); await reload(); router.push("/dashboard");
+      const r = await api<{ access_token?: string; verification_required?: boolean; email?: string; demo_verification_code?: string }>("/auth/register", { body });
+      if (r.verification_required) {
+        if (r.demo_verification_code) window.sessionStorage.setItem("nexa_demo_code", r.demo_verification_code);
+        router.push(`/verify-email?email=${encodeURIComponent(r.email || v.email)}`);
+        return;
+      }
+      setToken(r.access_token!); await reload(); router.push("/dashboard");
     } catch (e) { setErr(errMsg(e)); }
   });
   const e = f.formState.errors;

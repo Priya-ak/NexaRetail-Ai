@@ -5,6 +5,7 @@ _tmp = tempfile.mkdtemp(prefix="nexa_test_")
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{os.path.join(_tmp, 'test.db')}"
 os.environ["LOCAL_STORAGE_PATH"] = os.path.join(_tmp, "uploads")
 os.environ["DEMO_MODE"] = "true"
+os.environ["REQUIRE_EMAIL_VERIFICATION"] = "false"  # bulk tests register users directly; test_verification.py turns it on
 
 import pytest
 from fastapi.testclient import TestClient

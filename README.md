@@ -79,7 +79,7 @@ cd backend && python scripts/benchmark.py 20000        # writes docs/performance
 Backend tests cover auth, tenant and branch isolation, products, ledger immutability and reconciliation, POS maths, idempotency, payments, returns, purchasing, transfers, analytics, AI rules, reports, notifications. Also run: 12 Playwright tests (login, registration, dashboard filters, role navigation, product CRUD, barcode POS checkout with print, purchase receiving, transfers, reports download, insights), the backend suite on PostgreSQL 16, and a latency benchmark ([performance.md](docs/performance.md)).
 
 ## Docs
-[architecture](docs/architecture.md) - [data flow](docs/data-flow.md) - [database ERD](docs/database-erd.md) - [API](docs/api-documentation.md) - [inventory ledger](docs/inventory-ledger.md) - [free resources & hosting](docs/free-resource-guide.md) - [hardware](docs/hardware-limitations.md) - [testing](docs/testing-guide.md) - [performance](docs/performance.md) - [technical review](docs/technical-review.md).
+[deployment (Render + Vercel + Supabase)](docs/deployment.md) - [architecture](docs/architecture.md) - [data flow](docs/data-flow.md) - [database ERD](docs/database-erd.md) - [API](docs/api-documentation.md) - [inventory ledger](docs/inventory-ledger.md) - [free resources & hosting](docs/free-resource-guide.md) - [hardware](docs/hardware-limitations.md) - [testing](docs/testing-guide.md) - [performance](docs/performance.md) - [technical review](docs/technical-review.md).
 
 ## Known limitations
 - **Not deployed.** Hosting needs your own provider accounts; the guide lists limits found on 2026-11-09 - re-check them. Not load-tested beyond a single-user benchmark.

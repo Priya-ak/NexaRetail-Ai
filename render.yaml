@@ -1,0 +1,24 @@
+# Render Blueprint for the API (free plan). The frontend goes to Vercel (see docs/deployment.md).
+services:
+  - type: web
+    name: nexaretail-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Free web services have no pre-deploy hook, so migrations run on every start (idempotent).
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DEMO_MODE
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true          # Render creates a random secret
+      - key: DATABASE_URL
+        sync: false                  # paste your Supabase pooled connection string in the dashboard
+      - key: FRONTEND_URL
+        sync: false                  # your Vercel URL, e.g. https://nexaretail.vercel.app (no trailing slash)
+      - key: GOOGLE_CLIENT_ID
+        sync: false                  # optional
